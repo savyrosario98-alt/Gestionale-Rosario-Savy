@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import model.Dipendente;
 import model.RuoloAziendale;
@@ -115,39 +116,82 @@ public class DipendenteController {
                     }
                     break;
                     
+//                case 4:
+//
+//                    String nome =
+//                            vistaUtilita.leggiStringa(
+//                                    "Nome da cercare: ");
+//
+//                    ArrayList<Dipendente> risultati =
+//                            dipendenteService.cercaPerNome(nome);
+//
+//                    if (risultati.isEmpty()) {
+//
+//                        vistaUtilita.visualizzaMessaggio(
+//                                "Nessun dipendente trovato.");
+//
+//                        break;
+//                    }
+//
+//                    for (Dipendente dip : risultati) {
+//
+//                        TitoloStudio titolo =
+//                                titoloService.cercaPerId(
+//                                        dip.getIdTitolo());
+//
+//                        RuoloAziendale ruolo =
+//                                ruoloService.cercaPerId(
+//                                        dip.getIdRuolo());
+//
+//                        vistaDipendenti.schedaDipendente(
+//                                dip,
+//                                titolo,
+//                                ruolo);
+//
+//                        System.out.println("----------------------");
+//                    }
+//
+//                    break;
+                    
                 case 4:
 
                     String nome =
                             vistaUtilita.leggiStringa(
-                                    "Nome da cercare: ");
+                                    "Nome: ");
 
-                    ArrayList<Dipendente> risultati =
-                            dipendenteService.cercaPerNome(nome);
+                    String cognome =
+                            vistaUtilita.leggiStringa(
+                                    "Cognome: ");
+
+                    List<Dipendente> risultati =
+                            dipendenteService.cercaPerNomeECognome(
+                                    nome,
+                                    cognome);
 
                     if (risultati.isEmpty()) {
 
                         vistaUtilita.visualizzaMessaggio(
                                 "Nessun dipendente trovato.");
 
-                        break;
-                    }
+                    } else {
 
-                    for (Dipendente dip : risultati) {
+                        for (Dipendente dip : risultati) {
 
-                        TitoloStudio titolo =
-                                titoloService.cercaPerId(
-                                        dip.getIdTitolo());
+                            TitoloStudio titolo =
+                                    titoloService.cercaPerId(
+                                            dip.getIdTitolo());
 
-                        RuoloAziendale ruolo =
-                                ruoloService.cercaPerId(
-                                        dip.getIdRuolo());
+                            RuoloAziendale ruolo =
+                                    ruoloService.cercaPerId(
+                                            dip.getIdRuolo());
 
-                        vistaDipendenti.schedaDipendente(
-                                dip,
-                                titolo,
-                                ruolo);
+                            vistaDipendenti.schedaDipendente(
+                                    dip,
+                                    titolo,
+                                    ruolo);
 
-                        System.out.println("----------------------");
+                            System.out.println("----------------------");
+                        }
                     }
 
                     break;

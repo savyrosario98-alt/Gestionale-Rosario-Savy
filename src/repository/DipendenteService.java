@@ -1,6 +1,8 @@
 package repository;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 import model.Dipendente;
 
 public class DipendenteService {
@@ -34,20 +36,30 @@ public class DipendenteService {
 		dipendenti.remove(dipendente);
 	}
 
-	public ArrayList<Dipendente> cercaPerNome(String nome) {
+//	public ArrayList<Dipendente> cercaPerNome(String nome) {
+//
+//	    ArrayList<Dipendente> omonimi =
+//	            new ArrayList<>();
+//
+//	    for (Dipendente dipendente : dipendenti) {
+//
+//	        if (dipendente.getNome()
+//	                .equalsIgnoreCase(nome)) {
+//
+//	            omonimi.add(dipendente);
+//	        }
+//	    }
 
-	    ArrayList<Dipendente> omonimi =
-	            new ArrayList<>();
+	public List<Dipendente> cercaPerNomeECognome(
+	        String nome,
+	        String cognome) {
 
-	    for (Dipendente dipendente : dipendenti) {
-
-	        if (dipendente.getNome()
-	                .equalsIgnoreCase(nome)) {
-
-	            omonimi.add(dipendente);
-	        }
-	    }
-
-	    return omonimi;
+	    return dipendenti.stream()
+	            .filter(d ->
+	                    d.getNome().equalsIgnoreCase(nome)
+	                    &&
+	                    d.getCognome().equalsIgnoreCase(cognome))
+	            .toList();
 	}
+	
 	}

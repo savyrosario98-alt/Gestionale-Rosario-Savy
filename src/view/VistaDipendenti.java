@@ -14,7 +14,7 @@ public class VistaDipendenti {
 	    System.out.println("1) Inserisci ");
 	    System.out.println("2) Visualizza ");
 	    System.out.println("3) Cerca per ID ");
-	    System.out.println("4) Cerca per Nome ");
+	    System.out.println("4) Cerca per Nome e Cognome ");
 	    System.out.println("5) Modifica ");
 	    System.out.println("6) Elimina ");
 	    System.out.println("7) Ritorna al Menu Principale");
